@@ -106,31 +106,38 @@ Invalid request data returns HTTP 400 with an error message.
 
 ### Accuracy Requirement
 
-The microservice must achieve 100% accuracy across
-100 test cases for both duplicate detection and
-duplicate removal.
+Across 100 test datasets containing repeated and unique
+strings, the microservice must correctly identify 100%
+of duplicated values and return their exact occurrence
+counts.
 
-The accuracy test verifies occurrence counts,
-duplicate removal, case-sensitive matching, and
-preservation of the original item order.
+The accuracy test passed all 100 datasets.
+An additional 100 duplicate removal accuracy tests
+also passed.
 
-### Accuracy Test Results
+### Reliability Requirement
 
-| Operation | Tests Passed | Accuracy |
-|-----------|--------------|----------|
-| Duplicate Detection | 100/100 | 100% |
-| Duplicate Removal | 100/100 | 100% |
-| Total | 200/200 | 100% |
+Across 20 consecutive requests using identical input
+lists, the microservice must return the same
+deduplicated list in the same order every time.
 
-All 200 accuracy checks passed.
+The reliability test passed all 20 requests.
 
-The test includes six predefined edge cases and
-94 reproducible randomized test cases.
+### Test Results
 
-To reproduce the results, run the microservice
-and execute the following in a separate terminal:
+| Test | Passed | Success Rate |
+|------|--------|--------------|
+| Duplicate Detection Accuracy | 100/100 | 100% |
+| Duplicate Removal Accuracy | 100/100 | 100% |
+| Duplicate Removal Reliability | 20/20 | 100% |
 
-    python test_accuracy.py
+To reproduce the test results, start the microservice
+and execute the following commands in a separate terminal:
+
+```bash
+python test_accuracy.py
+python test_reliability.py
+```
 
 ## UML Sequence Diagram
 
